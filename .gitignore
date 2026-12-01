@@ -1,0 +1,33 @@
+# Entorno virtual
+venv/
+.venv/
+env/
+
+# Variables de entorno con valores reales (se sube solo .env.example)
+.env
+
+# Cachés y bytecode de Python
+__pycache__/
+*.py[cod]
+
+# Base de datos local e imágenes subidas por los usuarios
+# (el README explica cómo crearlas desde cero)
+db.sqlite3
+db.sqlite3-journal
+media/
+
+# Archivos estáticos recolectados con collectstatic
+staticfiles/
+
+# Configuración local del editor
+.vscode/
+.idea/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs y temporales
+*.log
+*.tmp
