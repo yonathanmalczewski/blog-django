@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ post.titulo }}{% endblock %}
+
+{% block imagen_header %}{% static 'img/post-bg.jpg' %}{% endblock %}
+
+{% block clase_header %}post-heading{% endblock %}
+
+{% block contenido_header %}
+    <h1>{{ post.titulo }}</h1>
+    <span class="meta">
+        Publicado por {{ post.autor.username }} el {{ post.fecha_creacion|date:"j \d\e F \d\e Y" }}
+    </span>
+{% endblock %}
+
+{% block content %}
+    <article>
+        {% if post.estado != "publicado" %}
+            <div class="alert alert-secondary">
+                Este post está en estado <strong>{{ post.get_estado_display|lower }}</strong>: solo vos podés verlo.
+            </div>
+        {% endif %}
+
+        {% if post.imagen %}
+            <figure class="mb-4">
+                <img src="{{ post.imagen.url }}" alt="Imagen del post {{ post.titulo }}" class="img-fluid rounded imagen-post" />
+            </figure>
+        {% endif %}
+
+        <div class="contenido-post">
+            {{ post.contenido|linebreaks }}
+        </div>
+
+        {% if post.fecha_actualizacion|date:"YmdHi" != post.fecha_creacion|date:"YmdHi" %}
+            <p class="small text-muted fst-italic">Última edición: {{ post.fecha_actualizacion|date:"DATETIME_FORMAT" }}</p>
+        {% endif %}
+    </article>
+
+    <hr class="my-4" />
+
+    <a class="btn btn-outline-secondary" href="{% url 'lista_posts' %}">&larr; Volver al listado</a>
+{% endblock %}

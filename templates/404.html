@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Página no encontrada{% endblock %}
+
+{% block contenido_header %}
+    <h1>404</h1>
+    <span class="subheading">La página que buscás no existe</span>
+{% endblock %}
+
+{% block content %}
+    <p>Puede que el post haya sido eliminado o que la dirección esté mal escrita.</p>
+    <a class="btn btn-primary" href="{% url 'lista_posts' %}">Volver al inicio</a>
+{% endblock %}

@@ -103,6 +103,7 @@ USE_TZ = True
 
 # Archivos estáticos (CSS, JS, imágenes del diseño)
 STATIC_URL = "static/"
+STATICFILES_DIRS = [BASE_DIR / "static"]
 
 # Archivos media (imágenes que suben los usuarios)
 MEDIA_URL = "/media/"

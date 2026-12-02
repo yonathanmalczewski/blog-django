@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.urls import reverse
 from django.utils.text import slugify
 
 
@@ -33,6 +34,9 @@ class Post(models.Model):
 
     def __str__(self):
         return self.titulo
+
+    def get_absolute_url(self):
+        return reverse("detalle_post", kwargs={"slug": self.slug})
 
     def generar_slug_unico(self):
         """Arma el slug a partir del título y le agrega -2, -3... si ya existe."""
