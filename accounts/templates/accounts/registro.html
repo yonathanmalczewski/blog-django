@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Registrarse{% endblock %}
+
+{% block imagen_header %}{% static 'img/contact-bg.jpg' %}{% endblock %}
+
+{% block contenido_header %}
+    <h1>Crear cuenta</h1>
+    <span class="subheading">Registrate para publicar tus propios posts</span>
+{% endblock %}
+
+{% block content %}
+    <form method="post">
+        {% csrf_token %}
+        {% include "partials/form_campos.html" %}
+        <button type="submit" class="btn btn-primary">Registrarme</button>
+    </form>
+    <p class="mt-4">¿Ya tenés cuenta? <a href="{% url 'login' %}">Ingresá acá</a>.</p>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Ingresar{% endblock %}
+
+{% block imagen_header %}{% static 'img/contact-bg.jpg' %}{% endblock %}
+
+{% block contenido_header %}
+    <h1>Ingresar</h1>
+    <span class="subheading">Iniciá sesión para escribir en el blog</span>
+{% endblock %}
+
+{% block content %}
+    {% if next and not user.is_authenticated %}
+        <div class="alert alert-info">Necesitás iniciar sesión para acceder a esa página.</div>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        {% include "partials/form_campos.html" %}
+        <input type="hidden" name="next" value="{{ next }}" />
+        <button type="submit" class="btn btn-primary">Ingresar</button>
+    </form>
+    <p class="mt-4">¿No tenés cuenta? <a href="{% url 'registro' %}">Registrate acá</a>.</p>
+{% endblock %}

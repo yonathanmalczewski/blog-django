@@ -1,0 +1,17 @@
+{% if form.non_field_errors %}
+    <div class="alert alert-danger">
+        {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+    </div>
+{% endif %}
+{% for campo in form %}
+    <div class="mb-4">
+        <label for="{{ campo.id_for_label }}" class="form-label fw-bold">{{ campo.label }}</label>
+        <div class="campo">{{ campo }}</div>
+        {% if campo.help_text %}
+            <div class="form-text">{{ campo.help_text|safe }}</div>
+        {% endif %}
+        {% for error in campo.errors %}
+            <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+    </div>
+{% endfor %}
