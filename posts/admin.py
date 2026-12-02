@@ -1,3 +1,12 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Post
+
+
+@admin.register(Post)
+class PostAdmin(admin.ModelAdmin):
+    list_display = ("titulo", "autor", "estado", "fecha_creacion")
+    list_filter = ("estado", "fecha_creacion")
+    search_fields = ("titulo", "contenido")
+    prepopulated_fields = {"slug": ("titulo",)}
+    date_hierarchy = "fecha_creacion"
