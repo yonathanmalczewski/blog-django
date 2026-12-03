@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ titulo_pagina }}{% endblock %}
+
+{% block imagen_header %}{% static 'img/contact-bg.jpg' %}{% endblock %}
+
+{% block contenido_header %}
+    <h1>{{ titulo_pagina }}</h1>
+    {% if post %}<span class="subheading">{{ post.titulo }}</span>{% endif %}
+{% endblock %}
+
+{% block content %}
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% include "partials/form_campos.html" %}
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">{{ texto_boton }}</button>
+            <a class="btn btn-outline-secondary" href="{% if post %}{{ post.get_absolute_url }}{% else %}{% url 'lista_posts' %}{% endif %}">Cancelar</a>
+        </div>
+    </form>
+{% endblock %}

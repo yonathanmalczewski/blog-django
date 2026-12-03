@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Acceso denegado{% endblock %}
+
+{% block contenido_header %}
+    <h1>403</h1>
+    <span class="subheading">No tenés permiso para hacer esto</span>
+{% endblock %}
+
+{% block content %}
+    <p>Solo el autor de un post puede editarlo o eliminarlo.</p>
+    <a class="btn btn-primary" href="{% url 'lista_posts' %}">Volver al inicio</a>
+{% endblock %}

@@ -31,7 +31,12 @@
         {% if not forloop.last %}<hr class="my-4" />{% endif %}
     {% empty %}
         <div class="estado-vacio text-center py-5">
-            <p>Todavía no hay publicaciones.</p>
+            <p class="mb-4">Todavía no hay publicaciones.</p>
+            {% if user.is_authenticated %}
+                <a class="btn btn-primary" href="{% url 'crear_post' %}">Escribir el primer post</a>
+            {% else %}
+                <p><a href="{% url 'registro' %}">Registrate</a> o <a href="{% url 'login' %}">ingresá</a> para escribir el primero.</p>
+            {% endif %}
         </div>
     {% endfor %}
 {% endblock %}

@@ -39,5 +39,13 @@
 
     <hr class="my-4" />
 
-    <a class="btn btn-outline-secondary" href="{% url 'lista_posts' %}">&larr; Volver al listado</a>
+    <div class="d-flex flex-wrap gap-2 justify-content-between">
+        <a class="btn btn-outline-secondary" href="{% url 'lista_posts' %}">&larr; Volver al listado</a>
+        {% if user == post.autor %}
+            <div class="d-flex gap-2">
+                <a class="btn btn-primary" href="{% url 'editar_post' post.slug %}">Editar</a>
+                <a class="btn btn-danger" href="{% url 'eliminar_post' post.slug %}">Eliminar</a>
+            </div>
+        {% endif %}
+    </div>
 {% endblock %}
