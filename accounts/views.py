@@ -1,10 +1,13 @@
 from django.contrib import messages
 from django.contrib.auth import login
-from django.contrib.auth.views import LoginView, LogoutView
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.views import LoginView, LogoutView, PasswordChangeView
 from django.contrib.messages.views import SuccessMessageMixin
 from django.shortcuts import redirect, render
+from django.urls import reverse_lazy
 
-from .forms import LoginForm, RegistroForm
+from .forms import CambiarPasswordForm, LoginForm, PerfilForm, RegistroForm, UsuarioForm
+from .models import Perfil
 
 
 def registro(request):
@@ -15,6 +18,7 @@ def registro(request):
         form = RegistroForm(request.POST)
         if form.is_valid():
             usuario = form.save()
+            Perfil.objects.create(user=usuario)
             login(request, usuario)
             messages.success(request, f"¡Bienvenido/a, {usuario.username}! Tu cuenta fue creada.")
             return redirect("lista_posts")
@@ -38,3 +42,44 @@ class SalirView(LogoutView):
         respuesta = super().post(request, *args, **kwargs)
         messages.info(request, "Cerraste sesión correctamente.")
         return respuesta
+
+
+@login_required
+def perfil(request):
+    perfil_usuario, _ = Perfil.objects.get_or_create(user=request.user)
+    mis_posts = request.user.posts.all()
+    return render(
+        request,
+        "accounts/perfil.html",
+        {"perfil": perfil_usuario, "mis_posts": mis_posts},
+    )
+
+
+@login_required
+def editar_perfil(request):
+    perfil_usuario, _ = Perfil.objects.get_or_create(user=request.user)
+
+    if request.method == "POST":
+        usuario_form = UsuarioForm(request.POST, instance=request.user)
+        perfil_form = PerfilForm(request.POST, request.FILES, instance=perfil_usuario)
+        if usuario_form.is_valid() and perfil_form.is_valid():
+            usuario_form.save()
+            perfil_form.save()
+            messages.success(request, "Tu perfil fue actualizado correctamente.")
+            return redirect("perfil")
+    else:
+        usuario_form = UsuarioForm(instance=request.user)
+        perfil_form = PerfilForm(instance=perfil_usuario)
+
+    return render(
+        request,
+        "accounts/editar_perfil.html",
+        {"usuario_form": usuario_form, "perfil_form": perfil_form},
+    )
+
+
+class CambiarPasswordView(SuccessMessageMixin, PasswordChangeView):
+    template_name = "accounts/cambiar_password.html"
+    form_class = CambiarPasswordForm
+    success_url = reverse_lazy("perfil")
+    success_message = "Tu contraseña fue actualizada."

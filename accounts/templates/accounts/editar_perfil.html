@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Editar perfil{% endblock %}
+
+{% block imagen_header %}{% static 'img/about-bg.jpg' %}{% endblock %}
+
+{% block contenido_header %}
+    <h1>Editar perfil</h1>
+    <span class="subheading">{{ user.username }}</span>
+{% endblock %}
+
+{% block content %}
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <h2 class="h5 mb-3">Datos personales</h2>
+        {% include "partials/form_campos.html" with form=usuario_form %}
+        <h2 class="h5 mb-3 mt-5">Perfil público</h2>
+        {% include "partials/form_campos.html" with form=perfil_form %}
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            <a class="btn btn-outline-secondary" href="{% url 'perfil' %}">Cancelar</a>
+        </div>
+    </form>
+{% endblock %}
