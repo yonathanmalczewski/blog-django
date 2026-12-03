@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Inicio{% endblock %}
+{% block title %}{% if busqueda %}Búsqueda: {{ busqueda }}{% else %}Inicio{% endif %}{% endblock %}
 
 {% block clase_header %}site-heading{% endblock %}
 
@@ -10,6 +10,19 @@
 {% endblock %}
 
 {% block content %}
+    <!-- Búsqueda por título o contenido -->
+    <form method="get" action="{% url 'lista_posts' %}" class="d-flex gap-2 mb-4" role="search">
+        <input type="search" name="q" value="{{ busqueda }}" class="form-control" placeholder="Buscar por título o contenido..." aria-label="Buscar posts" />
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </form>
+
+    {% if busqueda %}
+        <p class="resultado-busqueda text-muted">
+            {{ page_obj.paginator.count }} resultado{{ page_obj.paginator.count|pluralize }} para «{{ busqueda }}».
+            <a href="{% url 'lista_posts' %}">Ver todos los posts</a>
+        </p>
+    {% endif %}
+
     {% for post in posts %}
         <div class="post-preview">
             {% if post.imagen %}
@@ -30,13 +43,37 @@
         </div>
         {% if not forloop.last %}<hr class="my-4" />{% endif %}
     {% empty %}
-        <div class="estado-vacio text-center py-5">
-            <p class="mb-4">Todavía no hay publicaciones.</p>
-            {% if user.is_authenticated %}
-                <a class="btn btn-primary" href="{% url 'crear_post' %}">Escribir el primer post</a>
+        {% if busqueda %}
+            <div class="alert alert-warning" role="status">
+                No se encontraron posts que coincidan con «{{ busqueda }}». Probá con otra palabra.
+            </div>
+        {% else %}
+            <div class="estado-vacio text-center py-5">
+                <p class="mb-4">Todavía no hay publicaciones.</p>
+                {% if user.is_authenticated %}
+                    <a class="btn btn-primary" href="{% url 'crear_post' %}">Escribir el primer post</a>
+                {% else %}
+                    <p><a href="{% url 'registro' %}">Registrate</a> o <a href="{% url 'login' %}">ingresá</a> para escribir el primero.</p>
+                {% endif %}
+            </div>
+        {% endif %}
+    {% endfor %}
+
+    <!-- Paginación -->
+    {% if is_paginated %}
+        <hr class="my-4" />
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            {% if page_obj.has_previous %}
+                <a class="btn btn-outline-secondary" href="?page={{ page_obj.previous_page_number }}{% if busqueda %}&amp;q={{ busqueda|urlencode }}{% endif %}">&larr; Más recientes</a>
             {% else %}
-                <p><a href="{% url 'registro' %}">Registrate</a> o <a href="{% url 'login' %}">ingresá</a> para escribir el primero.</p>
+                <span></span>
+            {% endif %}
+            <span class="small text-muted">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a class="btn btn-primary" href="?page={{ page_obj.next_page_number }}{% if busqueda %}&amp;q={{ busqueda|urlencode }}{% endif %}">Anteriores &rarr;</a>
+            {% else %}
+                <span></span>
             {% endif %}
         </div>
-    {% endfor %}
+    {% endif %}
 {% endblock %}

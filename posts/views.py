@@ -20,9 +20,24 @@ class PostListView(ListView):
     model = Post
     template_name = "posts/lista_posts.html"
     context_object_name = "posts"
+    paginate_by = 5
+
+    def get_busqueda(self):
+        return self.request.GET.get("q", "").strip()
 
     def get_queryset(self):
-        return posts_visibles(self.request.user)
+        posts = posts_visibles(self.request.user)
+        busqueda = self.get_busqueda()
+        if busqueda:
+            posts = posts.filter(
+                Q(titulo__icontains=busqueda) | Q(contenido__icontains=busqueda)
+            )
+        return posts
+
+    def get_context_data(self, **kwargs):
+        contexto = super().get_context_data(**kwargs)
+        contexto["busqueda"] = self.get_busqueda()
+        return contexto
 
 
 class PostDetailView(DetailView):
