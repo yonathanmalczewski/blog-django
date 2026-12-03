@@ -36,7 +36,7 @@ class IngresarView(SuccessMessageMixin, LoginView):
 
 
 class SalirView(LogoutView):
-    """Cierra la sesión (Django solo acepta logout por POST) y deja un aviso."""
+    # Desde Django 5 el logout es solo por POST. Le agrego el mensaje de aviso.
 
     def post(self, request, *args, **kwargs):
         respuesta = super().post(request, *args, **kwargs)

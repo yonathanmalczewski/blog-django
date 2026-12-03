@@ -12,7 +12,7 @@
 
 {% block content %}
     <div class="alert alert-danger">
-        ¿Seguro que querés eliminar <strong>«{{ post.titulo }}»</strong>? Esta acción no se puede deshacer.
+        ¿Seguro que querés eliminar <strong>"{{ post.titulo }}"</strong>? Esta acción no se puede deshacer.
     </div>
     <form method="post">
         {% csrf_token %}

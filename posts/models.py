@@ -11,7 +11,7 @@ class Post(models.Model):
         ("archivado", "Archivado"),
     ]
 
-    # Slugs que chocarían con otras rutas de la app (por ejemplo /posts/crear/)
+    # "crear" ya se usa en /posts/crear/, así que no puede ser el slug de un post
     SLUGS_RESERVADOS = {"crear"}
 
     titulo = models.CharField("título", max_length=200)
@@ -39,7 +39,7 @@ class Post(models.Model):
         return reverse("detalle_post", kwargs={"slug": self.slug})
 
     def generar_slug_unico(self):
-        """Arma el slug a partir del título y le agrega -2, -3... si ya existe."""
+        # Si el slug ya existe le agrego -2, -3, etc.
         base = slugify(self.titulo)[:200] or "post"
         slug = base
         numero = 2
@@ -52,7 +52,7 @@ class Post(models.Model):
         return slug
 
     def save(self, *args, **kwargs):
-        # El slug se genera una sola vez: si después se edita el título, la URL no cambia
+        # Solo se genera al crear el post, así la URL no cambia si después edito el título
         if not self.slug:
             self.slug = self.generar_slug_unico()
         super().save(*args, **kwargs)

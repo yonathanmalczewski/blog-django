@@ -4,7 +4,7 @@ from .models import Post
 
 
 class EstiloBootstrapMixin:
-    """Agrega las clases de Bootstrap a todos los campos del formulario."""
+    # Les pone las clases de Bootstrap a todos los campos
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

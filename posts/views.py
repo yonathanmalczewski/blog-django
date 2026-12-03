@@ -9,7 +9,7 @@ from .models import Post
 
 
 def posts_visibles(usuario):
-    """Publicados para todos; además, los borradores y archivados propios."""
+    # Los publicados los ve cualquiera, los borradores y archivados solo su autor
     posts = Post.objects.select_related("autor")
     if usuario.is_authenticated:
         return posts.filter(Q(estado="publicado") | Q(autor=usuario))
@@ -50,7 +50,7 @@ class PostDetailView(DetailView):
 
 
 class SoloAutorMixin(UserPassesTestMixin):
-    """Permite editar o eliminar un post solo a su autor (los demás reciben 403)."""
+    # Si el usuario no es el autor del post, Django devuelve 403
 
     def test_func(self):
         return self.get_object().autor == self.request.user

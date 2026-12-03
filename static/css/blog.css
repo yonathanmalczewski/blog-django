@@ -1,6 +1,6 @@
-/* Ajustes propios sobre el template Clean Blog */
+/* Cambios sobre el template Clean Blog */
 
-/* Botón "Salir" del menú: se ve igual que los demás links */
+/* El botón Salir es un form (logout por POST), lo dejo igual que los links del menú */
 #mainNav .navbar-nav > li.nav-item > form > button.nav-link {
     background: none;
     border: 0;
@@ -40,7 +40,7 @@
     object-fit: cover;
 }
 
-/* El template pone márgenes grandes a los párrafos; en el contenido del post los achicamos */
+/* Menos margen entre párrafos dentro del post */
 .contenido-post p {
     margin: 0 0 1.5rem;
 }
@@ -64,7 +64,7 @@
     font-weight: 700;
 }
 
-/* Formularios más compactos que los botones grandes del template */
+/* Botones más chicos en los formularios */
 form .btn {
     --bs-btn-padding-x: 1.25rem;
     --bs-btn-padding-y: 0.6rem;
@@ -75,7 +75,7 @@ form .btn {
     padding-left: 1.2rem;
 }
 
-/* Campo de imagen: "Actualmente / Eliminar / Modificar" en letra más chica */
+/* Texto "Actualmente / Limpiar / Modificar" del campo de imagen */
 .campo {
     font-size: 1rem;
 }

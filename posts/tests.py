@@ -31,7 +31,7 @@ class PostTests(TestCase):
         self.beto = User.objects.create_user("beto", password="clave-segura-123")
         self.post = Post.objects.create(titulo="Hola Django", contenido="Primer post", autor=self.ana)
 
-    # --- Modelo ---
+    # Modelo
     def test_slug_unico_y_reservado(self):
         repetido = Post.objects.create(titulo="Hola Django", contenido="x", autor=self.ana)
         reservado = Post.objects.create(titulo="Crear", contenido="x", autor=self.ana)
@@ -39,7 +39,7 @@ class PostTests(TestCase):
         self.assertEqual(repetido.slug, "hola-django-2")
         self.assertEqual(reservado.slug, "crear-2")
 
-    # --- Lectura (visitante anónimo) ---
+    # Lectura (visitante anónimo)
     def test_anonimo_ve_listado_y_detalle(self):
         self.assertContains(self.client.get(reverse("lista_posts")), "Hola Django")
         self.assertContains(self.client.get(self.post.get_absolute_url()), "Primer post")
@@ -56,7 +56,7 @@ class PostTests(TestCase):
         self.client.force_login(self.ana)
         self.assertContains(self.client.get(reverse("lista_posts")), "Secreto")
 
-    # --- Rutas protegidas ---
+    # Rutas protegidas
     def test_anonimo_es_redirigido_al_login(self):
         rutas = [
             reverse("crear_post"),
@@ -77,7 +77,7 @@ class PostTests(TestCase):
         self.assertEqual(self.client.post(reverse("eliminar_post", args=[self.post.slug])).status_code, 403)
         self.assertTrue(Post.objects.filter(pk=self.post.pk).exists())
 
-    # --- CRUD desde la interfaz ---
+    # CRUD desde la interfaz
     def test_crear_post_con_imagen(self):
         self.client.force_login(self.ana)
         respuesta = self.client.post(
@@ -107,7 +107,7 @@ class PostTests(TestCase):
         self.assertRedirects(respuesta, reverse("lista_posts"))
         self.assertFalse(Post.objects.exists())
 
-    # --- Búsqueda ---
+    # Búsqueda
     def test_busqueda_por_titulo_y_contenido(self):
         Post.objects.create(titulo="Pandas", contenido="DataFrames y series", autor=self.ana)
         self.assertContains(self.client.get(reverse("lista_posts"), {"q": "pandas"}), "Pandas")
